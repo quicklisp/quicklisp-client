@@ -57,6 +57,8 @@
     ".clinit.cl")
   (:implementation abcl
     ".abclrc")
+  (:implementation dotcl
+    (ql-dotcl:user-init-file))
   (:implementation ccl
     #+windows
     "ccl-init.lisp"
@@ -219,6 +221,8 @@ quicklisp at CL startup."
   (:implementation abcl
     (directory (merge-pathnames *wild-entry* directory)
                #+abcl :resolve-symlinks #+abcl nil))
+  (:implementation dotcl
+    (directory (merge-pathnames *wild-entry* directory)))
   (:implementation ccl
     (directory (merge-pathnames *wild-entry* directory)
                #+ccl :directories #+ccl t

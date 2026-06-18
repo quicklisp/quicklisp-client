@@ -50,6 +50,7 @@
            #:clisp
            #:cmucl
            #:cormanlisp
+           #:dotcl
            #:ecl
            #:gcl
 	   #:genera

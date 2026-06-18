@@ -23,6 +23,8 @@
   (:implementation abcl
     (let ((socket (ql-abcl:make-socket host port)))
       (ql-abcl:get-socket-stream socket :element-type '(unsigned-byte 8))))
+  (:implementation dotcl
+    (ql-dotcl:socket-connect host port :binary t))
   (:implementation ccl
     (ql-ccl:make-socket :remote-host host
                         :remote-port port))

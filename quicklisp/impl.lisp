@@ -151,6 +151,18 @@
                   #:make-socket
                   #:get-socket-stream))
 
+;;; dotcl
+
+(define-implementation-package :dotcl #:ql-dotcl
+  (:documentation
+   "dotcl - Common Lisp on .NET - https://github.com/dotcl/dotcl")
+  (:class dotcl)
+  (:prep (require "dotcl-socket"))
+  (:reexport-from #:dotcl-socket
+                  #:socket-connect)
+  (:reexport-from #:dotcl
+                  #:user-init-file))
+
 ;;; Clozure CL
 
 (define-implementation-package :ccl #:ql-ccl
