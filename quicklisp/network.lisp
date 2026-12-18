@@ -68,6 +68,9 @@
   (:implementation mezzano
     (ql-mezzano:tcp-stream-connect host port
                                    :element-type '(unsigned-byte 8)))
+  (:implementation miser
+    (ql-miser:socket-stream
+     (ql-miser:tcp-connect host port :element-type '(unsigned-byte 8))))
   (:implementation mkcl
     (let* ((endpoint (ql-mkcl:host-ent-address
                       (ql-mkcl:get-host-by-name host)))

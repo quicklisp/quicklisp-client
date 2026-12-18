@@ -267,6 +267,20 @@
   (:reexport-from #:mezzano.network.tcp
                   #:tcp-stream-connect))
 
+;;; Miser
+
+(define-implementation-package :miser #:ql-miser
+  (:documentation "Miser - https://github.com/coalton-lang/miser")
+  (:class miser)
+  (:prep
+   (require "miser-socket"))
+  (:reexport-from #:miser-sys
+                  #:delete-directory
+                  #:native-namestring)
+  (:reexport-from #:miser-socket
+                  #:tcp-connect
+                  #:socket-stream))
+
 ;;; MKCL
 
 (define-implementation-package :mkcl #:ql-mkcl

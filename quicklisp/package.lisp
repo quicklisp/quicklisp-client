@@ -55,6 +55,7 @@
 	   #:genera
            #:lispworks
            #:mezzano
+           #:miser
            #:mkcl
            #:scl
            #:sbcl))

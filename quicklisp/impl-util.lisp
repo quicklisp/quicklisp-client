@@ -70,6 +70,8 @@
     ".eclrc")
   (:implementation mezzano
     "init.lisp")
+  (:implementation miser
+    ".miserrc")
   (:implementation mkcl
     ".mkclrc")
   (:implementation lispworks
@@ -162,6 +164,8 @@ quicklisp at CL startup."
     (namestring pathname))
   (:implementation ccl
     (ql-ccl:native-translated-namestring pathname))
+  (:implementation miser
+    (ql-miser:native-namestring pathname))
   (:implementation sbcl
     (ql-sbcl:native-namestring pathname)))
 
@@ -265,6 +269,9 @@ quicklisp at CL startup."
 	      collect pathname)))
   (:implementation mezzano
     (directory (merge-pathnames *wild-entry* directory)))
+  (:implementation miser
+    (directory (merge-pathnames *wild-entry* directory)
+               #+miser :resolve-symlinks #+miser nil))
   (:implementation mkcl
     (setf directory (truename directory))
     (nconc
@@ -302,6 +309,8 @@ quicklisp at CL startup."
     (ql-ecl:rmdir entry))
   (:implementation genera
     (ql-genera:delete-directory entry :confirm nil))
+  (:implementation miser
+    (ql-miser:delete-directory entry))
   (:implementation mkcl
     (ql-mkcl:rmdir entry))
   (:implementation lispworks
@@ -334,7 +343,9 @@ quicklisp at CL startup."
   (:implementation allegro
     (ql-allegro:delete-directory-and-files pathname))
   (:implementation ccl
-    (ql-ccl:delete-directory pathname)))
+    (ql-ccl:delete-directory pathname))
+  (:implementation miser
+    (ql-miser:delete-directory pathname :recursive t)))
 
 (defimplementation (delete-directory-tree :qualifier :around) (pathname)
   (cond ((directoryp pathname)
